@@ -4,6 +4,7 @@ title: "About Me"
 excerpt: "About me"
 author_profile: true
 publication_media: true
+research_overview: true
 redirect_from: 
   - /about/
   - /about.html
@@ -17,6 +18,8 @@ I am interested in video diffusion models, world models, 3D/4D generation and re
 
 I am open to collaborations. Please feel free to email me at zhouzhenghong1999@gmail.com.
 {: .homepage-bio}
+
+{% include research-overview.html %}
 
 Publications and Preprints
 ======
