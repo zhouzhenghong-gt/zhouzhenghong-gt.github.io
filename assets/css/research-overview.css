@@ -139,6 +139,20 @@
 .page__content .research-overview .research-map__capability p:last-child { margin-bottom: 0; }
 .page__content .research-overview a { color: var(--video-color); text-decoration: none; }
 .page__content .research-overview a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.page__content .research-overview .research-map__capability a,
+.page__content .research-overview .research-map__capture-note {
+  text-decoration: underline;
+  text-decoration-color: rgba(57, 110, 135, .4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.page__content .research-overview .research-map__capability a:hover,
+.page__content .research-overview .research-map__capability a:focus-visible,
+.page__content .research-overview .research-map__capture-note:hover,
+.page__content .research-overview .research-map__capture-note:focus-visible {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+}
 .research-overview a:focus-visible { outline: 2px solid var(--direction-color, #396e87); outline-offset: 4px; border-radius: 2px; }
 .page__content .research-overview .research-map__capture {
   display: block;
