@@ -21,6 +21,8 @@ I am open to collaborations. Please feel free to email me at zhouzhenghong1999@g
 
 {% include research-overview.html %}
 
+{% include news.html %}
+
 Publications and Preprints
 ======
 {% include publications.html %}
