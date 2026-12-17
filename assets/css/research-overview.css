@@ -71,6 +71,7 @@
   }
   .sidebar--home .author__bio { margin-bottom: 12px; }
   .sidebar--home .author__urls a { margin-bottom: 2px; }
+  .sidebar--home + .page > .page__inner-wrap { margin-left: 3%; }
 }
 @media (min-width: 80em) {
   .sidebar--home.sticky { --gutter: 24px; }
