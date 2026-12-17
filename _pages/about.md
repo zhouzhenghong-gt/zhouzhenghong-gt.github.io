@@ -45,3 +45,6 @@ Love badmintion, tennis, anime
 > _Art is an explosion!_
 > 
 > --- _Deidara_
+
+<div id="visitor-globe" role="group" aria-label="Homepage visits"></div>
+<script defer src="{{ '/assets/js/visitor-globe.js' | relative_url }}"></script>
