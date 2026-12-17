@@ -1,6 +1,5 @@
 /* Homepage portrait and news */
 .sidebar--home div.author__avatar {
-  position: relative;
   max-width: 135px;
   margin-inline: auto;
   border-radius: 7px;
@@ -12,21 +11,6 @@
   padding: 0;
   border: 0;
   border-radius: inherit;
-}
-@media (hover: hover) {
-  .sidebar--home div.author__avatar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: url("../../images/person1-hover.webp?v=620cca74") center / cover no-repeat;
-    pointer-events: none;
-    opacity: 0;
-  }
-  .sidebar--home div.author__avatar:hover::after { opacity: 1; }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .sidebar--home div.author__avatar::after { transition: opacity 180ms ease-in-out; }
 }
 @media (min-width: 57.8125em) {
   .sidebar--home.sticky {
@@ -59,8 +43,8 @@
 }
 
 /* Homepage news */
-.profile-news { position: relative; margin-bottom: 32px; }
-.profile-news h1 { margin: 0 0 14px; padding-right: 100px; }
+.profile-news { margin-bottom: 24px; }
+.profile-news h1 { margin: 0 0 14px; }
 .profile-news ol { list-style: none; margin: 0; padding: 0; }
 .profile-news li {
   display: grid;
@@ -84,14 +68,17 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.profile-news summary {
-  position: absolute;
-  top: -4px;
-  right: 0;
+.profile-news details {
   display: flex;
+  flex-direction: column-reverse;
+}
+.profile-news summary {
+  display: flex;
+  width: fit-content;
+  margin: 4px auto 0;
   align-items: center;
   gap: 8px;
-  padding: 8px 2px 8px 8px;
+  padding: 9px 12px;
   font: 14px/1.5 "Lato", Arial, sans-serif;
   cursor: pointer;
   list-style: none;
