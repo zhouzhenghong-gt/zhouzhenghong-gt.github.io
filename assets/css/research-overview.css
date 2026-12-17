@@ -28,50 +28,9 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .sidebar--home div.author__avatar::after { transition: opacity 180ms ease-in-out; }
 }
-.profile-news {
-  position: relative;
-  margin-top: 23px;
-}
-.profile-news h2 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.4;
-}
-.profile-news h2::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #d9e0e4;
-}
-.profile-news ol {
-  margin: 13px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.sidebar .profile-news li {
-  margin: 0;
-  font: 13px/1.47 "Lato", Arial, sans-serif;
-  color: #424c52;
-  text-wrap: pretty;
-}
-.sidebar .profile-news li + li { margin-top: 12px; }
-.profile-news time {
-  margin-right: 3px;
-  font-size: 12px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: #607986;
-}
-.profile-news strong, .profile-news a { white-space: nowrap; }
-.profile-news a { color: #176ba5; text-decoration: none; }
-.profile-news a:hover, .profile-news a:focus-visible { text-decoration: underline; }
-.profile-news__toggle, .profile-news label { display: none; }
 @media (min-width: 57.8125em) {
   .sidebar--home.sticky {
-    /* Keep the theme's two-column span plus the existing 26px for News. */
+    /* Keep the profile width and divider independent of the main column. */
     --gutter: 14px;
     --extra: calc(26px + var(--gutter) + 1px);
     width: calc(15.2542372881% + var(--extra));
@@ -83,51 +42,76 @@
     height: 100vh;
     height: 100dvh;
     overflow-y: auto;
-  }
-  .sidebar--home.sticky, .profile-news ol {
     scrollbar-width: thin;
     scrollbar-color: #d5dce1 transparent;
   }
   .sidebar--home .author__bio { margin-bottom: 12px; }
   .sidebar--home .author__urls a { margin-bottom: 2px; }
-  .sidebar--home + .page > .page__inner-wrap { margin-left: 3%; }
+  .sidebar--home + .page > .page__inner-wrap { margin-left: 6%; }
 }
 @media (min-width: 80em) {
   .sidebar--home.sticky { --gutter: 24px; }
-}
-/* Scroll just the news list unless the viewport is too short for the profile. */
-@media (min-width: 57.8125em) and (min-height: 34em) {
-  .sidebar--home.sticky, .sidebar--home .profile-news {
-    display: flex;
-    flex-direction: column;
-  }
-  .sidebar--home > [itemscope] { flex: none; }
-  .sidebar--home .profile-news { min-height: 0; }
-  .profile-news ol { overflow-y: auto; }
 }
 @media (max-width: 57.8124em) {
   .sidebar--home div.author__avatar { width: 50px; }
   .sidebar--home .author__content { vertical-align: middle; padding: 0 12px; }
   .sidebar--home .author__bio { margin-top: 4px; }
-  .profile-news { margin: 17px 0 5px; }
-  .profile-news h2 { padding-right: 76px; font-size: 16px; }
-  .profile-news ol { margin-top: 7px; }
-  .sidebar .profile-news li { font-size: 14px; }
-  .profile-news__toggle { display: block; position: absolute; top: 0; right: 0; opacity: 0; }
-  .profile-news label {
-    display: block;
-    position: absolute;
-    top: -6px;
-    right: 0;
-    padding: 6px 0 6px 8px;
-    font-size: 13px;
-    color: #176ba5;
-    cursor: pointer;
-  }
-  .profile-news__toggle:focus-visible + label { outline: 2px solid #396e87; }
-  .profile-news__toggle:not(:checked) ~ ol li + li,
-  .profile-news__toggle:not(:checked) + label span:last-child,
-  .profile-news__toggle:checked + label span:first-child { display: none; }
+}
+
+/* Homepage news */
+.profile-news { position: relative; margin-bottom: 32px; }
+.profile-news h1 { margin: 0 0 14px; padding-right: 100px; }
+.profile-news ol { list-style: none; margin: 0; padding: 0; }
+.profile-news li {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  font: 16px/1.5 "Lato", Verdana, Helvetica, sans-serif;
+  color: #424c52;
+}
+.profile-news li + li, .profile-news details[open] ol { margin-top: 9px; }
+.profile-news time {
+  color: #607986;
+  font-size: 14px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.profile-news strong, .profile-news a { white-space: nowrap; }
+.page__content .profile-news a, .profile-news summary { color: #176ba5; text-decoration: none; }
+.profile-news a:hover, .profile-news a:focus-visible, .profile-news summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.profile-news summary {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 2px 8px 8px;
+  font: 14px/1.5 "Lato", Arial, sans-serif;
+  cursor: pointer;
+  list-style: none;
+}
+.profile-news summary::-webkit-details-marker { display: none; }
+.profile-news summary:focus-visible { outline: 2px solid #396e87; outline-offset: 2px; }
+.profile-news summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.profile-news details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.profile-news details:not([open]) summary span:last-child,
+.profile-news details[open] summary span:first-child { display: none; }
+@media (max-width: 600px) {
+  .profile-news li { grid-template-columns: 63px minmax(0, 1fr); gap: 8px; font-size: 15px; }
+  .profile-news time { font-size: 13px; line-height: 22.5px; }
 }
 
 /* Research map and unpublished 4D publication row */
@@ -143,13 +127,13 @@
 }
 .research-map { --video-color: #396e87; --world-color: #7b6197; --rule-color: #d9e0e4; }
 .research-map__goal { position: relative; text-align: center; padding: 0 0 23px; }
-.research-map__goal-node { display: flex; align-items: center; gap: 18px; width: min(100%, 560px); margin: 0 auto; }
+.research-map__goal-node { display: flex; align-items: center; gap: 15px; width: fit-content; max-width: 100%; margin: 0 auto; }
 .research-map__goal-copy { flex: 1; min-width: 0; text-align: left; }
 .page__content .research-overview .research-map__moon {
   display: block;
-  flex: 0 0 84px;
-  width: 84px;
-  height: 84px;
+  flex: none;
+  width: 54px;
+  aspect-ratio: 1;
   overflow: hidden;
   border-radius: 50%;
   background: #0d1b1d;
@@ -337,7 +321,7 @@
   .page__content .research-overview > h1 { margin-bottom: 15px; }
   .research-map__goal { text-align: left; padding: 0 0 19px; }
   .research-map__goal-node { gap: 14px; margin-left: 0; }
-  .page__content .research-overview .research-map__moon { flex-basis: 68px; width: 68px; height: 68px; }
+  .page__content .research-overview .research-map__moon { width: 52px; }
   .page__content .research-overview .research-map__vision { font-size: 18px; }
   .research-map__goal::after, .research-map__directions::before, .research-map__direction::before { display: none; }
   .research-map__directions { display: block; }
@@ -357,5 +341,4 @@
 }
 @media (max-width: 420px) {
   .research-map__goal-node { gap: 12px; }
-  .page__content .research-overview .research-map__moon { flex-basis: 60px; width: 60px; height: 60px; }
 }
