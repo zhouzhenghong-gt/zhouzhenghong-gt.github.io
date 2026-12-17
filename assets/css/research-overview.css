@@ -51,13 +51,39 @@
 .profile-news a:hover, .profile-news a:focus-visible { text-decoration: underline; }
 .profile-news__toggle, .profile-news label { display: none; }
 @media (min-width: 57.8125em) {
-  .sidebar--home > [itemscope], .sidebar--home .profile-news { width: calc(100% + 26px); }
+  .sidebar--home.sticky {
+    /* Keep the theme's two-column span plus the existing 26px for News. */
+    --gutter: 14px;
+    --extra: calc(26px + var(--gutter) + 1px);
+    width: calc(15.2542372881% + var(--extra));
+    margin: -2em calc(-1 * var(--extra)) 0 0;
+    padding: 2em var(--gutter) 1em 0;
+    border-right: 1px solid #e3e7eb;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+  .sidebar--home.sticky, .profile-news ol {
+    scrollbar-width: thin;
+    scrollbar-color: #d5dce1 transparent;
+  }
   .sidebar--home .author__bio { margin-bottom: 12px; }
   .sidebar--home .author__urls a { margin-bottom: 2px; }
 }
-/* Allow the whole timeline to scroll with the page on shorter displays. */
-@media (max-height: 940px), (max-width: 79.999em) {
-  .sidebar--home.sticky { position: static; }
+@media (min-width: 80em) {
+  .sidebar--home.sticky { --gutter: 24px; }
+}
+/* Scroll just the news list unless the viewport is too short for the profile. */
+@media (min-width: 57.8125em) and (min-height: 34em) {
+  .sidebar--home.sticky, .sidebar--home .profile-news {
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar--home > [itemscope] { flex: none; }
+  .sidebar--home .profile-news { min-height: 0; }
+  .profile-news ol { overflow-y: auto; }
 }
 @media (max-width: 57.8124em) {
   .sidebar--home div.author__avatar { width: 50px; }
