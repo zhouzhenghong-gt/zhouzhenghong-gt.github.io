@@ -42,6 +42,83 @@
   .sidebar--home .author__bio { margin-top: 4px; }
 }
 
+/* Section navigation below the profile */
+#main:has(> .sidebar--home) { scroll-margin-top: 8rem; }
+.home-toc {
+  margin: 26px 0 0 6px;
+  font: 14px/1.4 "Lato", Arial, sans-serif;
+}
+.home-toc button { display: none; }
+#home-toc-links { border-left: 1px solid #dce4e8; }
+.home-toc a {
+  display: block;
+  margin-left: -2px;
+  padding: 6px 0 6px 12px;
+  border-left: 3px solid transparent;
+  color: #59666d;
+  text-decoration: none;
+}
+.home-toc a:hover, .home-toc a:focus-visible { color: #176ba5; }
+.home-toc a[aria-current] {
+  border-color: #176ba5;
+  color: #176ba5;
+  font-weight: 700;
+}
+.home-toc :focus-visible { outline: 2px solid #396e87; outline-offset: 2px; }
+.sidebar--home + .page h1 { scroll-margin-top: 24px; }
+@media (min-width: 57.8125em) and (max-height: 45em) {
+  .home-toc { margin-top: 16px; }
+  .home-toc a { padding-block: 4px; }
+}
+@media (max-width: 57.8124em) {
+  /* Let the compact navigation stick to the page after the profile scrolls away. */
+  .sidebar--home.sticky { display: contents; }
+  .sidebar--home > [itemscope] { position: relative; z-index: 12; }
+  .home-toc {
+    position: sticky;
+    top: 0;
+    z-index: 11;
+    margin: 12px 0 20px;
+    background: #fff;
+    border-bottom: 1px solid #e3e7eb;
+  }
+  .home-toc button[aria-expanded] {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 3px 6px 0;
+    gap: 10px;
+    align-items: center;
+    border: 0;
+    background: none;
+    color: #59666d;
+    font: inherit;
+    cursor: pointer;
+  }
+  .home-toc button span { margin-left: auto; color: #176ba5; font-weight: 700; }
+  .home-toc button::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border: solid #176ba5;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+  .home-toc button[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  .home-toc button[aria-expanded="false"] + #home-toc-links { display: none; }
+  .home-toc button[aria-expanded] + #home-toc-links {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    max-height: 60vh;
+    overflow-y: auto;
+    background: #fff;
+    box-shadow: 0 6px 12px rgba(32, 55, 68, .10);
+  }
+  .home-toc a { padding-block: 11px; }
+  .sidebar--home + .page :is(h1, [id^="publication-"], #visitor-globe) { scroll-margin-top: 64px; }
+}
+
 /* Homepage news */
 .profile-news { margin-bottom: 24px; }
 .profile-news h1 { margin: 0 0 14px; }
