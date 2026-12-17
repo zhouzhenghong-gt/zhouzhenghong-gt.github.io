@@ -1,4 +1,89 @@
-/* Additions only: the research map and unpublished 4D publication row. */
+/* Homepage portrait and news */
+.sidebar--home .author__avatar img {
+  display: block;
+  max-width: 158px;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+}
+.profile-news {
+  position: relative;
+  margin-top: 23px;
+}
+.profile-news h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.profile-news h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d9e0e4;
+}
+.profile-news ol {
+  margin: 13px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sidebar .profile-news li {
+  margin: 0;
+  font: 13px/1.47 "Lato", Arial, sans-serif;
+  color: #424c52;
+  text-wrap: pretty;
+}
+.sidebar .profile-news li + li { margin-top: 12px; }
+.profile-news time {
+  margin-right: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #607986;
+}
+.profile-news strong, .profile-news a { white-space: nowrap; }
+.profile-news a { color: #176ba5; text-decoration: none; }
+.profile-news a:hover, .profile-news a:focus-visible { text-decoration: underline; }
+.profile-news__toggle, .profile-news label { display: none; }
+@media (min-width: 57.8125em) {
+  .sidebar--home > [itemscope], .sidebar--home .profile-news { width: calc(100% + 26px); }
+  .sidebar--home .author__bio { margin-bottom: 12px; }
+  .sidebar--home .author__urls a { margin-bottom: 2px; }
+}
+/* Allow the whole timeline to scroll with the page on shorter displays. */
+@media (max-height: 940px), (max-width: 79.999em) {
+  .sidebar--home.sticky { position: static; }
+}
+@media (max-width: 57.8124em) {
+  .sidebar--home div.author__avatar { width: 56px; }
+  .sidebar--home .author__content { vertical-align: middle; padding: 0 12px; }
+  .sidebar--home .author__bio { margin-top: 4px; }
+  .profile-news { margin: 17px 0 5px; }
+  .profile-news h2 { padding-right: 76px; font-size: 16px; }
+  .profile-news ol { margin-top: 7px; }
+  .sidebar .profile-news li { font-size: 14px; }
+  .profile-news__toggle { display: block; position: absolute; top: 0; right: 0; opacity: 0; }
+  .profile-news label {
+    display: block;
+    position: absolute;
+    top: -6px;
+    right: 0;
+    padding: 6px 0 6px 8px;
+    font-size: 13px;
+    color: #176ba5;
+    cursor: pointer;
+  }
+  .profile-news__toggle:focus-visible + label { outline: 2px solid #396e87; }
+  .profile-news__toggle:not(:checked) ~ ol li + li,
+  .profile-news__toggle:not(:checked) + label span:last-child,
+  .profile-news__toggle:checked + label span:first-child { display: none; }
+}
+
+/* Research map and unpublished 4D publication row */
 .page__content .research-overview {
   margin: 26px 0 32px;
   font-family: "Lato", Verdana, Helvetica, sans-serif;
