@@ -47,4 +47,4 @@ Love badmintion, tennis, anime
 > --- _Deidara_
 
 <div id="visitor-globe" role="group" aria-label="Homepage visits"></div>
-<script defer src="{{ '/assets/js/visitor-globe.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/visitor-globe.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
