@@ -19,7 +19,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: url("../../images/person1-hover.webp") center / cover no-repeat;
+    background: url("../../images/person1-hover.webp?v=620cca74") center / cover no-repeat;
     pointer-events: none;
     opacity: 0;
   }
