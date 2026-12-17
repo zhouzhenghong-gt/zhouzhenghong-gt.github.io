@@ -1,8 +1,24 @@
 {% include base_path %}
 
 {% if page.author_profile or layout.author_profile or page.sidebar %}
-  <div class="sidebar sticky">
+  <div class="sidebar sticky{% if page.url == '/' %} sidebar--home{% endif %}">
   {% if page.author_profile or layout.author_profile %}{% include author-profile.html %}{% endif %}
+  {% if page.url == '/' %}
+    <section class="profile-news" aria-labelledby="news-title">
+      <h2 id="news-title">News</h2>
+      <input type="checkbox" class="profile-news__toggle" id="show-all-news" aria-controls="news-items">
+      <label for="show-all-news"><span>Show all</span><span>Show less</span></label>
+      <ol id="news-items">
+        <li><time datetime="2026-12">[12/2026]</time> <a href="#publication-2">EditStream</a> and <a href="#publication-1">ALIVE</a> were accepted to <strong>ICLR 2027</strong>. See you in San Francisco!&nbsp;🎉</li>
+        <li><time datetime="2026-10">[10/2026]</time> I passed my PhD area exam!&nbsp;🎉</li>
+        <li><time datetime="2026-09">[9/2026]</time> <a href="#publication-3">Tri-Prompting</a> was accepted to <strong>NeurIPS 2026</strong>. See you in Atlanta!&nbsp;🎉</li>
+        <li><time datetime="2026-05">[5/2026]</time> I returned to Adobe Research in Seattle for another internship.</li>
+        <li><time datetime="2025-06">[6/2025]</time> <a href="#publication-4">Latent-Reframe</a> was accepted to <strong>ICCV 2025</strong>. See you in Hawaii!&nbsp;🎉</li>
+        <li><time datetime="2025-05">[5/2025]</time> I started an internship at Adobe Research in Seattle.</li>
+        <li><time datetime="2024-09">[9/2024]</time> I started my PhD at the University of Rochester.</li>
+      </ol>
+    </section>
+  {% endif %}
   {% if page.sidebar %}
     {% for s in page.sidebar %}
       {% if s.image %}
