@@ -3,6 +3,20 @@
 {% if page.author_profile or layout.author_profile or page.sidebar %}
   <div class="sidebar sticky{% if page.url == '/' %} sidebar--home{% endif %}">
   {% if page.author_profile or layout.author_profile %}{% include author-profile.html %}{% endif %}
+  {% if page.url == '/' %}
+    <nav class="home-toc" aria-label="On this page">
+      <button type="button" aria-controls="home-toc-links">On this page <span>About Me</span></button>
+      <div id="home-toc-links">
+        <a href="#main">About Me</a>
+        <a href="#research-overview-title">Research Overview</a>
+        <a href="#news-title">News</a>
+        <a href="#publications-and-preprints">Publications and Preprints</a>
+        <a href="#internship">Internship</a>
+        <a href="#miscellaneous">Miscellaneous</a>
+      </div>
+    </nav>
+    <script defer src="{{ '/assets/js/home-toc.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+  {% endif %}
   {% if page.sidebar %}
     {% for s in page.sidebar %}
       {% if s.image %}
