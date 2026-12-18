@@ -1,0 +1,12 @@
+<div class="movie">
+  <button type="button" class="demo" data-open="{{ include.key }}" aria-label="Expand {{ include.name }} demo">
+    <span class="frame {{ include.crop }}"><img alt="" src="{{ include.image }}"></span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+  </button>
+  <button type="button" class="clip-toggle" data-label="{{ include.name }}" aria-label="Play {{ include.name }} preview">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path class="play" d="M5 3v14l12-7z"/>
+      <path class="pause" d="M5 3h3.5v14H5zm7 0h3.5v14H12z"/>
+    </svg>
+  </button>
+</div>

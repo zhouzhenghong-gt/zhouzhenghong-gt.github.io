@@ -1,83 +1,71 @@
-<p class="publication-note">* indicates equal contribution.</p>
-<div class="publications">
-  {% if page.research_overview %}{% include publication-4d.html %}{% endif %}
-  <article class="publication-row" aria-labelledby="publication-1">
-    <figure class="publication-media video-preview" data-result-label="ALIVE">
-      <button type="button" class="video-preview__toggle" aria-label="Show ALIVE's edited video" aria-pressed="false">
-        <video class="video-preview__video video-preview__source" muted loop playsinline preload="auto" poster="{{ '/assets/media/alive-doraemon-source.jpg' | relative_url }}" aria-hidden="true">
-          <source src="{{ '/assets/media/alive-doraemon-source.mp4' | relative_url }}" type="video/mp4">
-        </video>
-        <video class="video-preview__video video-preview__result" muted loop playsinline preload="auto" poster="{{ '/assets/media/alive-doraemon-result.jpg' | relative_url }}" aria-hidden="true">
-          <source src="{{ '/assets/media/alive-doraemon-result.mp4' | relative_url }}" type="video/mp4">
-        </video>
-        <span class="video-preview__badge" aria-hidden="true">Source video</span>
-      </button>
-    </figure>
-    <div class="publication-info">
-      <h3 class="publication-title" id="publication-1"><a href="https://real-time-video-research.github.io/alive/">ALIVE: Interaction-Aligned Object Insertion for First-Frame-Guided Video Editing</a></h3>
-      <p class="publication-authors"><u>Zhenghong Zhou</u>, Zhe Lin, Jiebo Luo, Yuqian Zhou</p>
-      <p class="publication-venue"><strong>ICLR</strong>, 2027</p>
-      <p class="publication-links"><a href="https://arxiv.org/abs/2610.08779">paper</a> <span aria-hidden="true">/</span> <a href="https://real-time-video-research.github.io/alive/">project page</a></p>
-    </div>
-  </article>
-  <article class="publication-row" aria-labelledby="publication-2">
-    <figure class="publication-media video-preview video-preview--wide" data-playback="autoplay" data-result-label="EditStream">
-      <button type="button" class="video-preview__toggle" aria-label="Pause EditStream preview">
-        <video class="video-preview__video" muted loop playsinline preload="auto" poster="{{ '/assets/media/editstream-preview-edited.jpg' | relative_url }}" aria-hidden="true">
-          <source src="{{ '/assets/media/editstream-preview-edited.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </button>
-    </figure>
-    <div class="publication-info">
-      <h3 class="publication-title" id="publication-2"><a href="https://real-time-video-research.github.io/editstream/">EditStream: A Unified Autoregressive Framework for Interactive Video Generation and Editing</a></h3>
-      <p class="publication-authors">Yuqian Zhou*, <u>Zhenghong Zhou</u>*, Zongze Wu, Cameron Smith, Richard Zhang, Jiebo Luo, Eli Shechtman, Zhe Lin</p>
-      <p class="publication-venue"><strong>ICLR</strong>, 2027</p>
-      <p class="publication-links"><a href="https://arxiv.org/abs/2608.21424">paper</a> <span aria-hidden="true">/</span> <a href="https://real-time-video-research.github.io/editstream/">project page</a> <span aria-hidden="true">/</span> <a href="https://labs.adobe.com/sneaks/live-set">Adobe Max 2026</a></p>
-    </div>
-  </article>
-  <article class="publication-row" aria-labelledby="publication-3">
-    <figure class="publication-media"><a href="https://zhouzhenghong-gt.github.io/Tri-Prompting-Page/" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/media/trip-prompting-preview.gif' | relative_url }}" alt="" width="600" height="312" loading="lazy" decoding="async"></a></figure>
-    <div class="publication-info">
-      <h3 class="publication-title" id="publication-3"><a href="https://zhouzhenghong-gt.github.io/Tri-Prompting-Page/">Tri-Prompting: Video Diffusion with Unified Control over Scene, Subject, and Motion</a></h3>
-      <p class="publication-authors"><u>Zhenghong Zhou</u>, Xiaohang Zhan, Zhiqin Chen, Soo Ye Kim, Nanxuan Zhao, Haitian Zheng, Qing Liu, He Zhang, Zhe Lin, Yuqian Zhou, Jiebo Luo</p>
-      <p class="publication-venue"><strong>NeurIPS</strong>, 2026</p>
-      <p class="publication-links"><a href="https://arxiv.org/abs/2603.15614">paper</a> <span aria-hidden="true">/</span> <a href="https://zhouzhenghong-gt.github.io/Tri-Prompting-Page/">project page</a></p>
-    </div>
-  </article>
-  <article class="publication-row" aria-labelledby="publication-4">
-    <figure class="publication-media"><a href="https://latent-reframe.github.io/" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/media/latent-reframe-easyanimate-dance.gif' | relative_url }}" alt="" width="512" height="384" loading="lazy" decoding="async"></a></figure>
-    <div class="publication-info">
-      <h3 class="publication-title" id="publication-4"><a href="https://latent-reframe.github.io/">Latent-Reframe: Enabling Camera Control for Video Diffusion Model without Training</a></h3>
-      <p class="publication-authors"><u>Zhenghong Zhou</u>*, Jie An*, Jiebo Luo</p>
-      <p class="publication-venue"><strong>ICCV</strong>, 2025</p>
-      <p class="publication-links"><a href="https://arxiv.org/abs/2412.06029">paper</a> <span aria-hidden="true">/</span> <a href="https://latent-reframe.github.io/">project page</a></p>
-    </div>
-  </article>
-  <article class="publication-row" aria-labelledby="publication-5">
-    <figure class="publication-media"><a href="https://openaccess.thecvf.com/content/ICCV2023/html/Wu_TinyCLIP_CLIP_Distillation_via_Affinity_Mimicking_and_Weight_Inheritance_ICCV_2023_paper.html" tabindex="-1" aria-hidden="true"><img src="/images/TinyCLIP.png" alt="" loading="lazy" decoding="async"></a></figure>
-    <div class="publication-info">
-      <h3 class="publication-title" id="publication-5"><a href="https://openaccess.thecvf.com/content/ICCV2023/html/Wu_TinyCLIP_CLIP_Distillation_via_Affinity_Mimicking_and_Weight_Inheritance_ICCV_2023_paper.html">TinyCLIP: CLIP Distillation via Affinity Mimicking and Weight Inheritance</a></h3>
-      <p class="publication-authors">Kan Wu*, Houwen Peng*, <u>Zhenghong Zhou</u>*, Bin Xiao, Mengchen Liu, Lu Yuan, Hong Xuan, Michael Valenzuela, Xi (Stephen) Chen, Xinggang Wang, Hongyang Chao, Han Hu</p>
-      <p class="publication-venue"><strong>ICCV</strong>, 2023</p>
-      <p class="publication-links"><a href="https://openaccess.thecvf.com/content/ICCV2023/html/Wu_TinyCLIP_CLIP_Distillation_via_Affinity_Mimicking_and_Weight_Inheritance_ICCV_2023_paper.html">paper</a> <span aria-hidden="true">/</span> <a href="https://github.com/microsoft/Cream/tree/main/TinyCLIP">code</a></p>
-    </div>
-  </article>
-  <article class="publication-row" aria-labelledby="publication-6">
-    <figure class="publication-media"><a href="https://arxiv.org/abs/2309.02318" tabindex="-1" aria-hidden="true"><img src="/images/Tiavox.png" alt="" loading="lazy" decoding="async"></a></figure>
-    <div class="publication-info">
-      <h3 class="publication-title" id="publication-6"><a href="https://arxiv.org/abs/2309.02318">TiAVox: Time-aware Attenuation Voxels for Sparse-view 4D DSA Reconstruction</a></h3>
-      <p class="publication-authors"><u>Zhenghong Zhou</u>*, Huangxuan Zhao*, Jiemin Fang, Dongqiao Xiang, Lei Chen, Lingxia Wu, Feihong Wu, Wenyu Liu, Chuansheng Zheng, Xinggang Wang</p>
-      <p class="publication-venue"><strong>arXiv</strong>, 2023</p>
-      <p class="publication-links"><a href="https://arxiv.org/abs/2309.02318">paper</a></p>
-    </div>
-  </article>
-  <article class="publication-row" aria-labelledby="publication-7">
-    <figure class="publication-media"><a href="https://www.sciencedirect.com/science/article/pii/S2666379122003305" tabindex="-1" aria-hidden="true"><img src="/images/ssdr.png" alt="" loading="lazy" decoding="async"></a></figure>
-    <div class="publication-info">
-      <h3 class="publication-title" id="publication-7"><a href="https://www.sciencedirect.com/science/article/pii/S2666379122003305">Self-supervised Learning Enables Excellent 3d Digital Subtraction Angiography Reconstruction from Ultra-sparse 2d Projection</a></h3>
-      <p class="publication-authors">Huangxuan Zhao*, <u>Zhenghong Zhou</u>*, Feihong Wu*, Dongqiao Xiang*, Hui Zhao, Wei Zhang, Lin Li, Zhong Li, Jia Huang, Hongyao Hu, Chengbo Liu, Tao Wang, Wenyu Liu, Jinqiang Ma, Fan Yang, Xinggang Wang, Chuansheng Zheng</p>
-      <p class="publication-venue"><strong>Cell Reports Medicine</strong>, 2022</p>
-      <p class="publication-links"><a href="https://www.sciencedirect.com/science/article/pii/S2666379122003305">paper</a> <span aria-hidden="true">/</span> <a href="https://github.com/zhouzhenghong-gt/self-supervised-3D-DSA-reconstructio-network">code</a></p>
-    </div>
-  </article>
-</div>
+{% include publication-4d.html %}
+
+<article id="publication-1" aria-labelledby="paper-1">
+  {% include publication-demo.html key="1" name="ALIVE" crop="alive" image="/assets/media/homepage/alive.jpg" %}
+  <div class="citation">
+    <div class="venue"><strong>ICLR</strong> 2027</div>
+    <h3 id="paper-1"><a href="https://real-time-video-research.github.io/alive/">ALIVE: Interaction-Aligned Object Insertion for First-Frame-Guided Video Editing</a></h3>
+    <p class="authors"><u>Zhenghong Zhou</u>, Zhe Lin, Jiebo Luo, Yuqian Zhou</p>
+    <div class="resources"><a href="https://arxiv.org/abs/2610.08779">Paper</a> <a href="https://real-time-video-research.github.io/alive/">Project</a></div>
+  </div>
+</article>
+
+<article id="publication-2" aria-labelledby="paper-2">
+  {% include publication-demo.html key="2" name="EditStream" crop="edit" image="/assets/media/homepage/editstream.jpg" %}
+  <div class="citation">
+    <div class="venue"><strong>ICLR</strong> 2027</div>
+    <h3 id="paper-2"><a href="https://real-time-video-research.github.io/editstream/">EditStream: A Unified Autoregressive Framework for Interactive Video Generation and Editing</a></h3>
+    <p class="authors">Yuqian Zhou*, <u>Zhenghong Zhou</u>*, Zongze Wu, Cameron Smith, Richard Zhang, Jiebo Luo, Eli Shechtman, Zhe Lin</p>
+    <div class="resources"><a href="https://arxiv.org/abs/2608.21424">Paper</a> <a href="https://real-time-video-research.github.io/editstream/">Project</a> <a href="https://labs.adobe.com/sneaks/live-set">Adobe MAX 2026</a></div>
+  </div>
+</article>
+
+<article id="publication-3" aria-labelledby="paper-3">
+  {% include publication-demo.html key="3" name="Tri-Prompting" crop="trip" image="/assets/media/homepage/tri-prompting.jpg" %}
+  <div class="citation">
+    <div class="venue"><strong>NeurIPS</strong> 2026</div>
+    <h3 id="paper-3"><a href="https://zhouzhenghong-gt.github.io/Tri-Prompting-Page/">Tri-Prompting: Video Diffusion with Unified Control over Scene, Subject, and Motion</a></h3>
+    <p class="authors"><u>Zhenghong Zhou</u>, Xiaohang Zhan, Zhiqin Chen, Soo Ye Kim, Nanxuan Zhao, Haitian Zheng, Qing Liu, He Zhang, Zhe Lin, Yuqian Zhou, Jiebo Luo</p>
+    <div class="resources"><a href="https://arxiv.org/abs/2603.15614">Paper</a> <a href="https://zhouzhenghong-gt.github.io/Tri-Prompting-Page/">Project</a></div>
+  </div>
+</article>
+
+<article id="publication-4" aria-labelledby="paper-4">
+  {% include publication-demo.html key="4" name="Latent-Reframe" crop="" image="/assets/media/homepage/latent-reframe.jpg" %}
+  <div class="citation">
+    <div class="venue"><strong>ICCV</strong> 2025</div>
+    <h3 id="paper-4"><a href="https://latent-reframe.github.io/">Latent-Reframe: Enabling Camera Control for Video Diffusion Model without Training</a></h3>
+    <p class="authors"><u>Zhenghong Zhou</u>*, Jie An*, Jiebo Luo</p>
+    <div class="resources"><a href="https://arxiv.org/abs/2412.06029">Paper</a> <a href="https://latent-reframe.github.io/">Project</a></div>
+  </div>
+</article>
+
+<article id="publication-5" aria-labelledby="paper-5">
+  <a class="diagram" aria-hidden="true" tabindex="-1" href="https://openaccess.thecvf.com/content/ICCV2023/html/Wu_TinyCLIP_CLIP_Distillation_via_Affinity_Mimicking_and_Weight_Inheritance_ICCV_2023_paper.html"><img src="/images/TinyCLIP.png" loading="lazy" alt=""></a>
+  <div class="citation">
+    <div class="venue"><strong>ICCV</strong> 2023</div>
+    <h3 id="paper-5"><a href="https://openaccess.thecvf.com/content/ICCV2023/html/Wu_TinyCLIP_CLIP_Distillation_via_Affinity_Mimicking_and_Weight_Inheritance_ICCV_2023_paper.html">TinyCLIP: CLIP Distillation via Affinity Mimicking and Weight Inheritance</a></h3>
+    <p class="authors">Kan Wu*, Houwen Peng*, <u>Zhenghong Zhou</u>*, Bin Xiao, Mengchen Liu, Lu Yuan, Hong Xuan, Michael Valenzuela, Xi (Stephen) Chen, Xinggang Wang, Hongyang Chao, Han Hu</p>
+    <div class="resources"><a href="https://openaccess.thecvf.com/content/ICCV2023/html/Wu_TinyCLIP_CLIP_Distillation_via_Affinity_Mimicking_and_Weight_Inheritance_ICCV_2023_paper.html">Paper</a> <a href="https://github.com/microsoft/Cream/tree/main/TinyCLIP">Code</a></div>
+  </div>
+</article>
+
+<article id="publication-6" class="unlisted" aria-labelledby="paper-6">
+  <a class="diagram" aria-hidden="true" tabindex="-1" href="https://arxiv.org/abs/2309.02318"><img src="/images/Tiavox.png" loading="lazy" alt=""></a>
+  <div class="citation">
+    <div class="venue"><strong>arXiv</strong> 2023</div>
+    <h3 id="paper-6"><a href="https://arxiv.org/abs/2309.02318">TiAVox: Time-aware Attenuation Voxels for Sparse-view 4D DSA Reconstruction</a></h3>
+    <p class="authors"><u>Zhenghong Zhou</u>*, Huangxuan Zhao*, Jiemin Fang, Dongqiao Xiang, Lei Chen, Lingxia Wu, Feihong Wu, Wenyu Liu, Chuansheng Zheng, Xinggang Wang</p>
+    <div class="resources"><a href="https://arxiv.org/abs/2309.02318">Paper</a></div>
+  </div>
+</article>
+
+<article id="publication-7" aria-labelledby="paper-7">
+  <a class="diagram" aria-hidden="true" tabindex="-1" href="https://www.sciencedirect.com/science/article/pii/S2666379122003305"><img src="/images/ssdr.png" loading="lazy" alt=""></a>
+  <div class="citation">
+    <div class="venue"><strong>Cell Reports Medicine</strong> 2022</div>
+    <h3 id="paper-7"><a href="https://www.sciencedirect.com/science/article/pii/S2666379122003305">Self-supervised Learning Enables Excellent 3d Digital Subtraction Angiography Reconstruction from Ultra-sparse 2d Projection</a></h3>
+    <p class="authors">Huangxuan Zhao*, <u>Zhenghong Zhou</u>*, Feihong Wu*, Dongqiao Xiang*, Hui Zhao, Wei Zhang, Lin Li, Zhong Li, Jia Huang, Hongyao Hu, Chengbo Liu, Tao Wang, Wenyu Liu, Jinqiang Ma, Fan Yang, Xinggang Wang, Chuansheng Zheng</p>
+    <div class="resources"><a href="https://www.sciencedirect.com/science/article/pii/S2666379122003305">Paper</a> <a href="https://github.com/zhouzhenghong-gt/self-supervised-3D-DSA-reconstructio-network">Code</a></div>
+  </div>
+</article>

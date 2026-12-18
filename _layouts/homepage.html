@@ -1,0 +1,92 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zhenghong Zhou, University of Rochester. Controllable video generation, interactive editing and 4D reconstruction.">
+  <title>Zhenghong Zhou · University of Rochester</title>
+  <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Zhenghong Zhou">
+  <meta property="og:title" content="Zhenghong Zhou · University of Rochester">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">
+  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/images/person1.png">
+  <meta property="og:description" content="{{ page.excerpt | escape }}">
+  <link rel="stylesheet" href="/assets/css/homepage.css">
+</head>
+<body>
+<div class="layout" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <aside>
+  <header class="profile">
+    <img class="portrait" src="/images/person1.png" width="148" height="164" alt="Portrait of Zhenghong Zhou">
+    <div class="identity">
+      <h1>Zhenghong Zhou</h1>
+      <span class="han" lang="zh-Hans">周政宏</span>
+      <p>Ph.D. Candidate<br>Computer Science<br><strong>University of Rochester</strong></p>
+    </div>
+    <div class="contacts">
+      <a href="mailto:zhouzhenghong1999@gmail.com" title="zhouzhenghong1999@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.25" y="4.5" width="19.5" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+      <a href="https://scholar.google.com/citations?user=b7owCGgAAAAJ&amp;hl=en" aria-label="Google Scholar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9 12 3l11 6-11 6L1 9Zm4 2.5V17q7 5.5 14 0v-5.5M22 10v6"/></svg>Scholar</a>
+      <a href="https://github.com/zhouzhenghong-gt">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.57.1.78-.24.78-.55v-2.13c-3.16.69-3.82-1.34-3.82-1.34-.51-1.31-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.74.4-1.24.73-1.53-2.52-.29-5.17-1.26-5.17-5.61 0-1.24.44-2.25 1.17-3.05-.12-.29-.51-1.44.11-3.01 0 0 .95-.31 3.12 1.16a10.9 10.9 0 0 1 5.68 0c2.16-1.47 3.11-1.16 3.11-1.16.62 1.57.23 2.72.12 3.01a4.45 4.45 0 0 1 1.16 3.05c0 4.36-2.65 5.32-5.18 5.6.4.36.77 1.04.77 2.11v3.12c0 .31.21.66.78.55A11.3 11.3 0 0 0 12 .9Z"/></svg>GitHub</a>
+    </div>
+  </header>
+  <nav class="toc" aria-label="On this page">
+    <button id="menu" type="button" aria-expanded="false" aria-controls="sections">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg>
+      <span>About Me</span><i class="chevron"></i>
+    </button>
+    <div id="sections">
+      <a href="#main" aria-current="location">About Me</a>
+      <a href="#research-overview-title">Research Overview</a>
+      <a href="#news-title">News</a>
+      <a href="#publications-and-preprints">Publications</a>
+      <a href="#miscellaneous">Miscellaneous</a>
+    </div>
+  </nav>
+  </aside>
+  <main>
+    <section id="main" aria-labelledby="intro">
+      <h2 id="intro">About Me</h2>
+      {{ content }}
+      {% include affiliations.html %}
+    </section>
+
+    {% include research-overview.html %}
+    {% include news.html %}
+    <section id="publications-and-preprints" aria-labelledby="publications">
+      <h2 id="publications">Publications &amp; Preprints</h2>
+      <p class="note">* Equal contribution</p>
+      <div class="papers">
+        {% include publications.html %}
+      </div>
+    </section>
+
+    <section id="miscellaneous" aria-labelledby="misc">
+      <div>
+        <h2 id="misc">Miscellaneous</h2>
+        <p>I love badminton, tennis and anime.</p>
+        <blockquote>“Art is an explosion!” <cite>— Deidara</cite></blockquote>
+      </div>
+      <div id="visitor-globe" role="group" aria-label="Homepage visits"></div>
+    </section>
+    <footer><a href="#top">Back to top ↑</a></footer>
+  </main>
+</div>
+<dialog id="viewer" aria-labelledby="demo-name">
+  <div class="viewer-top">
+    <h3 id="demo-name"></h3>
+    <button type="button" aria-label="Close demo" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
+  </div>
+  <div class="compare"><span>Input video</span><span>Result</span></div>
+  <video playsinline loop controls muted></video>
+</dialog>
+<script defer src="/assets/js/homepage.js"></script>
+<script defer src="/assets/js/visitor-globe.js?v=2"></script>
+</body>
+</html>

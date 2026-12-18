@@ -6,8 +6,8 @@
   const root = host.attachShadow({mode: 'open'});
   root.innerHTML = `
     <style>
-      :host { display:block; margin:2em auto 1.8em; border-top:1px solid #e3e8eb; padding-top:22px; }
-      figure { width:min(100%, 288px); margin:0 auto; text-align:center; color:#637784; font:14px/1.5 Lato,Arial,sans-serif; }
+      :host { display:block; margin:0 auto; }
+      figure { width:min(100%, 210px); margin:0 auto; text-align:center; color:#637784; font:14px/1.5 Lato,Arial,sans-serif; }
       .orbit { position:relative; }
       canvas { display:block; width:100%; height:auto; cursor:grab; touch-action:pan-y; border-radius:50%; }
       canvas:active { cursor:grabbing; }
