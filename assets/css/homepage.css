@@ -51,12 +51,12 @@ h1{font-size:27px;letter-spacing:-.033em;white-space:nowrap}
 .identity p{font-size:14px;line-height:1.55;color:var(--muted);text-wrap:balance}
 .identity strong{display:inline-block;font-weight:400;color:var(--text)}
 .contacts{
-  margin:21px auto 0;width:min(100%,196px);display:grid;
-  grid-template-columns:repeat(3,1fr);align-items:center;
+  margin:21px auto 0;width:min(100%,196px);display:flex;
+  justify-content:space-between;align-items:center;
 }
 .contacts a{display:flex;align-items:center;gap:7px;line-height:1.55;font-size:14px;color:var(--text)}
 @media(min-width:921px){
-  .contacts a{flex-direction:column;gap:5px;font-size:13px}
+  .contacts a{flex-direction:column;gap:5px;font-size:clamp(12px,1.15vw,13px)}
 }
 .contacts a:hover{color:var(--blue)}
 .contacts svg{width:16px;height:16px;color:var(--blue)}
