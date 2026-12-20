@@ -70,9 +70,10 @@ h1{font-size:27px;letter-spacing:-.033em;white-space:nowrap}
 #sections a:hover{color:var(--blue);text-decoration:none}
 main{min-width:0;border-left:1px solid var(--rule);padding:0 0 24px var(--gutter)}
 section,article{scroll-margin-top:var(--jump)}
-section + section{margin-top:42px}
+section + section{margin-top:34px}
+main > section > h2{padding-bottom:8px;border-bottom:1px solid var(--rule)}
 #main > p{font-size:16.5px;line-height:1.62;margin-top:10px;text-wrap:pretty}
-#main h2{margin-bottom:15px}
+#main h2{margin-bottom:13px}
 #main .invitation{margin-top:12px}
 .invitation a{margin-left:1px}
 .background{
@@ -83,11 +84,7 @@ section + section{margin-top:42px}
 @supports (grid-template-rows:subgrid){
   .background > div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
 }
-.background h3{
-  display:flex;align-items:center;gap:12px;font-size:14.5px;
-  color:var(--muted);margin-bottom:13px;
-}
-.background h3::after{content:"";height:1px;background:var(--rule);flex:1}
+.background h3{font-size:14.5px;color:var(--muted);margin-bottom:13px}
 #toggle-background{
   position:absolute;right:0;top:-6px;display:flex;align-items:center;gap:5px;
   color:var(--muted);font-size:12.5px;line-height:1;min-height:32px;
@@ -204,13 +201,11 @@ summary::-webkit-details-marker{display:none}
 .directions p{font-size:15px;line-height:1.5;color:var(--muted);margin:6px 0 7px;text-wrap:balance}
 .works{display:flex;flex-wrap:wrap;gap:6px clamp(12px,1.8vw,24px);font-size:14px}
 .works small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap}
-.works a{white-space:nowrap;text-decoration:underline;text-decoration-color:#b6cbe3;text-underline-offset:3px}
-.works a:hover,.works a:focus-visible{text-decoration-color:currentColor}
-.next{display:flex;align-items:baseline;flex-wrap:wrap;gap:0;margin:18px 0 0;padding-top:11px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+.works a{white-space:nowrap;text-decoration:none}
+.next{display:flex;align-items:baseline;flex-wrap:wrap;gap:0;margin:18px 0 0;color:var(--muted);font-size:14px}
 .next b{color:var(--ink);margin-right:15px}
 .next span + span::before{content:"·";margin:0 10px;color:#8996a6}
-#news-title{margin-top:37px}
-#news-title h2{margin-bottom:13px}
+#news-title h2{margin-bottom:10px}
 ol{list-style:none;padding:0}
 li{display:grid;grid-template-columns:86px 1fr;align-items:baseline;line-height:1.5;padding:4px 0;font-size:15.5px}
 time{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -224,8 +219,7 @@ time{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 }
 .chevron{display:block;width:7px;height:7px;transform:rotate(45deg);margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0}
 [aria-expanded="true"] .chevron{transform:rotate(225deg);margin-top:4px}
-#publications-and-preprints{margin-top:33px}
-.note{font-size:13.5px;color:var(--muted);margin:7px 0 12px}
+.note{font-size:13.5px;color:var(--muted);margin:10px 0 12px}
 article{
   display:grid;grid-template-columns:27.5% 1fr;align-items:center;
   gap:26px;border-bottom:1px solid var(--rule);padding:24px 0;
@@ -233,7 +227,7 @@ article{
 }
 .papers .unlisted:not(:target){display:none}
 article:first-child{padding-top:12px}
-article:last-child{border-bottom:none}
+article:last-child{border-bottom:none;padding-bottom:0}
 article:target .venue strong{color:var(--blue)}
 article:target h3{text-decoration:underline;text-decoration-color:#b5cceb;text-underline-offset:4px}
 .movie{position:relative}
@@ -242,9 +236,11 @@ article:target h3{text-decoration:underline;text-decoration-color:#b5cceb;text-u
 .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .frame video{opacity:0;transition:opacity .15s}
 .frame video.playing{opacity:1}
-.demo .alive :is(img,video){object-position:50% 20%}
-/* Show the edited half in the list. The dialog shows input and output together. */
-.demo .alive video{width:200%;left:-100%}
+/* ALIVE's poster and video show the same pair of frames, input on the left. */
+.demo .alive :is(img,video){width:200%;left:-100%;object-position:50% 20%}
+@media (any-hover:hover){
+  .movie:not(:hover) .demo:not(:focus-visible) .alive :is(img,video){left:0}
+}
 .demo .edit video{width:calc(100% * 944 / 464);left:auto;right:0;object-position:right}
 .demo svg,.clip-toggle{
   position:absolute;bottom:7px;width:28px;height:28px;border-radius:50%;color:#fff;
@@ -270,12 +266,13 @@ article:target h3{text-decoration:underline;text-decoration-color:#b5cceb;text-u
 .resources{display:flex;align-items:center;gap:18px;margin-top:9px;font-size:14px}
 .resources a,.resources button{color:var(--blue)}
 .resources button:hover{text-decoration:underline;text-underline-offset:3px}
-#miscellaneous{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--rule);padding-top:32px}
-#miscellaneous p{margin-top:15px}
+#miscellaneous{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 20px}
+#misc{grid-column:1/-1}
+#miscellaneous p + p{margin-top:15px}
 #miscellaneous .fun-fact{margin-top:10px;max-width:62ch;text-wrap:pretty}
 blockquote{margin:14px 0;color:var(--muted);font:italic 16px/1.5 var(--serif)}
 cite{font:14px Lato,sans-serif}
-#visitor-globe{width:235px;flex:none;margin:0}
+#visitor-globe{width:235px;margin:0}
 footer{font-size:14px;margin-top:16px}
 dialog{color:var(--ink);border:none;background:#fff;border-radius:12px;width:min(960px,94vw);padding:0 18px 18px}
 dialog::backdrop{background:#0f182bcc}
@@ -337,12 +334,12 @@ html:has(dialog[open]){overflow:hidden}
   .credit div{left:-42px}
   .moon{width:32px;height:32px}
   .credit{font-size:14px}
-  section + section,#news-title,#publications-and-preprints{margin-top:33px}
+  section + section{margin-top:28px}
   li{grid-template-columns:74px 1fr;font-size:15px;padding:6px 0}
   time{font-size:13px}
   article{grid-template-columns:34% 1fr;gap:16px}
-  #miscellaneous{flex-direction:column;align-items:stretch}
-  #visitor-globe{align-self:center}
+  #miscellaneous{grid-template-columns:1fr}
+  #visitor-globe{justify-self:center}
 }
 @media(max-width:550px){
   .profile{width:100%;grid-template-columns:auto minmax(0,1fr);gap:12px 18px}
