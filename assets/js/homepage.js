@@ -50,12 +50,20 @@
     if (credit.open) { credit.open=false; credit.querySelector('summary').focus(); }
   });
   const allButton = $('#toggle-background');
+  const background = allButton.closest('.background');
   allButton.hidden = false;
   allButton.onclick = () => {
     const expand = allButton.getAttribute('aria-expanded') !== 'true';
     allButton.setAttribute('aria-expanded', String(expand));
     allButton.querySelector('span').textContent = expand ? 'Collapse all' : 'Expand all';
   };
+  background.addEventListener('click', event => {
+    // Let links and the toggle itself handle their own clicks.
+    if (event.defaultPrevented || event.target.closest('a, button')) return;
+    const selection = window.getSelection();
+    if (selection && !selection.isCollapsed && selection.containsNode(background, true)) return;
+    allButton.click();
+  });
 
   // Keep three complete news items visible, even when lines wrap.
   const news = $('.news-scroll');

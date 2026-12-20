@@ -94,7 +94,10 @@ section + section{margin-top:42px}
 }
 #toggle-background svg{width:13px;height:13px;stroke-width:1.4}
 #toggle-background[aria-expanded="false"] svg{transform:rotate(180deg)}
-#toggle-background:hover{color:var(--blue)}
+.background:has(#toggle-background:not([hidden])){cursor:pointer}
+@media (hover:hover){
+  .background:hover:not(:has(a:hover)) #toggle-background{color:var(--blue)}
+}
 @media (min-width:716px){
   .background:has(#toggle-background:not([hidden])) #internship-title{margin-right:102px}
 }
