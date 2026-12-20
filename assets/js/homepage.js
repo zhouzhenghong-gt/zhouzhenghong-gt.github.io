@@ -94,7 +94,6 @@
     }
   };
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  const fine=matchMedia('(any-hover:hover)');
   const viewer=$('#viewer'), player=viewer.querySelector('video');
   function newClip(container,key) {
     const clip=document.createElement('video');
@@ -156,37 +155,10 @@
   document.addEventListener('visibilitychange',syncPreviews);
   viewer.addEventListener('close',syncPreviews);
 
-  let active;
-  function stopPreview() {
-    if (!active) return;
-    active.pause();
-    active.classList.remove('playing');
-    active=null;
-  }
-  function playPreview(link) {
-    if (reduced.matches || viewer.open || link.contains(active)) return;
-    stopPreview();
-    const key=link.dataset.key;
-    let clip=link.querySelector('video');
-    if (!clip) {
-      clip=newClip(link,key);
-      clip.onplaying=()=>{ if(active===clip) clip.classList.add('playing'); };
-    }
-    active=clip;
-    clip.currentTime=videos[key].start;
-    clip.play().catch(()=>{});
-  }
-  $$('.project').forEach(link => {
-    link.onpointerenter=e=>{ if (fine.matches && e.pointerType!=='touch') playPreview(link); };
-    link.onfocus=()=>{ if(link.matches(':focus-visible')) playPreview(link); };
-    link.onpointerleave=link.onblur=link.onclick=stopPreview;
-  });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview();});
   const compare=$('.compare');
   $$('[data-open]').forEach(button => button.onclick=()=>{
-    stopPreview();
     const key=button.dataset.open;
-    const label=document.querySelector('.project[data-key="'+key+'"] strong').textContent;
+    const label=button.closest('article').querySelector('.clip-toggle').dataset.label;
     $('#demo-name').textContent=label;
     compare.hidden=!['4d','1','2'].includes(key);
     viewer.classList.toggle('single',compare.hidden);

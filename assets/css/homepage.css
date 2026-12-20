@@ -9,8 +9,6 @@
   --serif:Georgia,"Times New Roman",serif;
   --gutter:clamp(32px,4.6vw,65px);
   --air:clamp(32px,4.2vw,60px);
-  --thumb-gap:12px;
-  --thumb-ratio:1.45;
   --jump:34px;
   font:16px/1.58 Lato,system-ui,sans-serif;
   color:var(--text);
@@ -190,31 +188,22 @@ summary::-webkit-details-marker{display:none}
   background:white;border:1px solid var(--rule);padding:14px 17px;border-radius:9px;
   font:14px/1.6 Lato,sans-serif;box-shadow:0 8px 32px #13263d12;
 }
-.mission{font-size:17px;line-height:1.4;text-wrap:balance}
-.directions{container-type:inline-size;display:grid;grid-template-columns:minmax(0,4fr) minmax(155px,1fr);gap:22px}
-.directions h3{font-size:15.5px;letter-spacing:-.01em;border-bottom:2px solid #bbd2ef;padding-bottom:6px;margin-bottom:11px;color:var(--blue)}
-.world-direction h3{border-color:#c8c4e8;color:#625499}
-.reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--thumb-gap)}
-.project{display:block;color:var(--ink)}
-.frame{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:var(--thumb-ratio);border-radius:7px;background:#edf1f6}
-.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.frame video{opacity:0;transition:opacity .15s}
-.frame video.playing{opacity:1}
-.trip :is(img,video){object-position:100% 50%}
-@media(min-width:716px){
-  .project .frame{height:12.65cqw;aspect-ratio:auto}
+.mission{font-size:18px;line-height:1.4}
+.mission strong{display:inline-block;max-width:100%}
+.directions{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(18px,2.3vw,36px);
 }
-.project .trip :is(img,video){transform-origin:right center;transform:scale(1.25)}
-.project .edit video,.project .alive video{width:200%;left:-100%;object-position:center}
-.project .alive :is(img,video){object-position:50% 10%}
-.world :is(img,video){width:200%;inset:0 0 0 -100%;object-position:center}
-.label{display:block;margin-top:9px;font-size:15px;line-height:1.42;letter-spacing:-.01em}
-.label strong{display:block;text-decoration:underline;text-decoration-color:#a2b3c7;text-underline-offset:3px;text-decoration-thickness:1px}
-.label span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-.project:hover{text-decoration:none}
-.project:is(:hover,:focus-visible) strong{color:var(--blue);text-decoration-color:currentColor}
-.next{display:flex;align-items:baseline;gap:0;flex-wrap:wrap;margin:20px 0 0;color:var(--muted);font-size:14px}
-.next b{color:var(--ink);font-size:14px;margin-right:15px}
+@supports (grid-template-rows:subgrid){
+  .directions>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+}
+.directions h3{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink)}
+.directions h3 svg{color:var(--blue);flex:none}
+.directions p{font-size:15px;line-height:1.5;color:var(--muted);margin:6px 0 7px;text-wrap:balance}
+.works{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 14px;font-size:14px}
+.works a{white-space:nowrap;text-decoration:underline;text-decoration-color:#b6cbe3;text-underline-offset:3px}
+.works a:hover,.works a:focus-visible{text-decoration-color:currentColor}
+.next{display:flex;align-items:baseline;flex-wrap:wrap;gap:0;margin:18px 0 0;padding-top:11px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+.next b{color:var(--ink);margin-right:15px}
 .next span + span::before{content:"·";margin:0 10px;color:#8996a6}
 #news-title{margin-top:37px}
 #news-title h2{margin-bottom:13px}
@@ -245,9 +234,10 @@ article:target .venue strong{color:var(--blue)}
 article:target h3{text-decoration:underline;text-decoration-color:#b5cceb;text-underline-offset:4px}
 .movie{position:relative}
 .demo{display:block;width:100%;position:relative;cursor:zoom-in}
-.demo .frame{aspect-ratio:1.7}
-.demo .world :is(img,video){width:100%;left:0;object-position:50%}
-.demo .trip :is(img,video){object-position:center}
+.frame{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:1.7;border-radius:7px;background:#edf1f6}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.frame video{opacity:0;transition:opacity .15s}
+.frame video.playing{opacity:1}
 .demo .alive :is(img,video){object-position:50% 20%}
 /* Show the edited half in the list. The dialog shows input and output together. */
 .demo .alive video{width:200%;left:-100%}
@@ -278,9 +268,10 @@ article:target h3{text-decoration:underline;text-decoration-color:#b5cceb;text-u
 .resources button:hover{text-decoration:underline;text-underline-offset:3px}
 #miscellaneous{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--rule);padding-top:32px}
 #miscellaneous p{margin-top:15px}
+#miscellaneous .fun-fact{margin-top:10px;max-width:62ch;text-wrap:pretty}
 blockquote{margin:14px 0;color:var(--muted);font:italic 16px/1.5 var(--serif)}
 cite{font:14px Lato,sans-serif}
-#visitor-globe{width:235px;margin:0}
+#visitor-globe{width:235px;flex:none;margin:0}
 footer{font-size:14px;margin-top:16px}
 dialog{color:var(--ink);border:none;background:#fff;border-radius:12px;width:min(960px,94vw);padding:0 18px 18px}
 dialog::backdrop{background:#0f182bcc}
@@ -302,16 +293,12 @@ html:has(dialog[open]){overflow:hidden}
   #sections a{padding:5px 0}
 }
 @media(min-width:921px) and (max-width:1130px){
-  :root{--gutter:34px;--thumb-gap:8px}
+  :root{--gutter:34px}
   h1{font-size:23px}
   .identity p{font-size:13.5px}
-  .directions{gap:14px;grid-template-columns:minmax(0,4fr) minmax(137px,1fr)}
-  .directions h3{font-size:14px}
-  .label strong{font-size:14px}
-  .label span{font-size:12px}
 }
 @media(max-width:920px){
-  :root{--jump:70px;--air:30px;--thumb-gap:10px}
+  :root{--jump:70px;--air:30px}
   .layout{display:block;max-width:790px;width:90vw}
   aside{display:contents}
   .profile{display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:center;text-align:left;width:fit-content;margin:auto}
@@ -329,30 +316,15 @@ html:has(dialog[open]){overflow:hidden}
   #sections a{padding:10px 0}
   main{border:0;padding-left:0}
   h2{font-size:29px}
-  .directions{gap:14px;grid-template-columns:minmax(0,4fr) minmax(139px,1fr)}
-  .directions h3{font-size:14.5px}
-  .label strong{font-size:14px}
-  .label span{font-size:12.5px}
 }
-@media(min-width:716px) and (max-width:835px), (min-width:921px) and (max-width:1030px){
-  .directions h3{font-size:14px}
-  .label span{font-size:12px}
-}
-@media(min-width:716px) and (max-width:754px), (min-width:921px) and (max-width:974px){
-  .directions{gap:10px;--thumb-gap:7px}
-  .label span{font-size:11.5px;letter-spacing:-.015em}
+@media(max-width:715px), (min-width:921px) and (max-width:1020px){
+  .directions{grid-template-columns:1fr;row-gap:17px}
+  .directions>div{display:block;grid-row:auto}
+  .directions p,.works{margin-left:26px}
+  .directions p{margin-block:3px 4px}
 }
 @media(max-width:715px){
-  :root{--thumb-gap:16px;--thumb-ratio:1.58}
   #main > p,.mission{font-size:16px;line-height:1.55}
-  .directions{grid-template-columns:1fr;gap:23px}
-  .reel{grid-template-columns:1fr 1fr;row-gap:19px}
-  .directions h3{font-size:16px}
-  .label{margin-top:7px;line-height:1.3}
-  .label strong{font-size:15px}
-  .label span{font-size:13px}
-  .world-direction .project{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--thumb-gap)}
-  .world-direction .label{margin:0}
   .next{display:grid;grid-template-columns:auto 1fr;row-gap:1px}
   .next b{grid-row:1/4}
   .next span+span::before{content:none}
@@ -365,6 +337,8 @@ html:has(dialog[open]){overflow:hidden}
   li{grid-template-columns:74px 1fr;font-size:15px;padding:6px 0}
   time{font-size:13px}
   article{grid-template-columns:34% 1fr;gap:16px}
+  #miscellaneous{flex-direction:column;align-items:stretch}
+  #visitor-globe{align-self:center}
 }
 @media(max-width:550px){
   .profile{width:100%;grid-template-columns:auto minmax(0,1fr);gap:12px 18px}
@@ -383,8 +357,6 @@ html:has(dialog[open]){overflow:hidden}
   .demo svg,.clip-toggle{width:35px;height:35px}
   .demo .trip :is(img,video),.demo .world :is(img,video){object-fit:contain;background:#101316}
   .diagram img{max-height:170px}
-  #miscellaneous{flex-direction:column;align-items:stretch}
-  #visitor-globe{align-self:center}
   dialog{padding:0 10px 10px}
   .viewer-top h3{font-size:19px}
   .viewer-top{padding:5px 0}
@@ -395,7 +367,6 @@ html:has(dialog[open]){overflow:hidden}
   .identity p{font-size:12.5px}
   .contacts a{font-size:13px}
   .contacts svg{width:14px}
-  .label span{font-size:12px}
   .resources{gap:12px}
   .invitation a{overflow-wrap:anywhere}
 }
